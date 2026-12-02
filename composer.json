@@ -10,13 +10,13 @@
         }
     ],
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "papi-ai/ingest": "^0.15"
     },
     "require-dev": {
         "pestphp/pest": "^3.0",
         "friendsofphp/php-cs-fixer": "^3.0",
-        "vimeo/psalm": "^6.0"
+        "vimeo/psalm": "^7.0"
     },
     "suggest": {
         "papi-ai/ingest-php-symbols": "Symbol extraction for PHP, required for Depth::Api"
