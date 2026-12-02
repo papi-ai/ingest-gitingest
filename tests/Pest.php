@@ -108,16 +108,42 @@ function removeFixture(?string $root): void
             continue;
         }
 
-        if ($entry->isDir() && !$entry->isLink()) {
-            rmdir($entry->getPathname());
+        $path = $entry->getPathname();
+
+        if ($entry->isLink()) {
+            removeLink($path);
 
             continue;
         }
 
-        unlink($entry->getPathname());
+        if ($entry->isDir()) {
+            rmdir($path);
+
+            continue;
+        }
+
+        if (!$entry->isWritable()) {
+            chmod($path, 0o666);
+        }
+
+        unlink($path);
     }
 
     rmdir($root);
+}
+
+/**
+ * Remove a symbolic link. Windows removes one that points at a directory as a directory.
+ */
+function removeLink(string $path): void
+{
+    if (PHP_OS_FAMILY === 'Windows' && is_dir($path)) {
+        rmdir($path);
+
+        return;
+    }
+
+    unlink($path);
 }
 
 /**
